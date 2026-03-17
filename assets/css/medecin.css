@@ -1,0 +1,284 @@
+/* ── Sidebar médecin ── */
+
+.sidebar {
+    position: fixed;
+    left:0;
+    top: 56px;
+    width: 220px;
+    height: calc(100vh - 56px);
+    background: var(--base);
+    /* display: flex;
+    flex-direction: column; */
+    z-index: 100;
+    calc(100vh - 56px);
+}
+.medecin-content{
+    margin-left: 240px;           /* largeur sidebar */
+    margin-top: 56px;             /* hauteur header */
+    padding: 1.5rem;
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar-brand {
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar-brand i { color: var(--primary); font-size: 1.3rem; }
+
+.sidebar-user {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+    flex-shrink: 0;
+}
+.sidebar-name { font-size: 0.82rem; font-weight: 600; color: white; }
+.sidebar-role { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    color: var(--texte);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.08); color: #333; }
+.nav-item.active { background: var(--primary); color: white; }
+.nav-item i { font-size: 1rem; }
+
+.sidebar-footer {
+    padding: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.nav-item.logout { color: rgba(255,100,100,0.8); }
+.nav-item.logout:hover { background: rgba(255,100,100,0.12); color: #ff6464; }
+/* ── Filtres rdv ── */
+.rdv-filtres {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+/* ── Page Mes Rendez-vous ── */
+
+/* Header de la card avec filtres */
+.dash-header {
+    background: var(--base);
+    border-bottom: 1px solid var(--bordure);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Sur grand écran : titre et filtres sur la même ligne */
+@media (min-width: 768px) {
+    .dash-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* Filtres */
+.rdv-filtres {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.filtre-btn {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    background: var(--base);
+    color: var(--bordure2);
+    border: 1px solid var(--bordure);
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.filtre-btn:hover {
+    background: var(--arrierePlan);
+    color: var(--texte);
+    border-color: var(--bordure2);
+}
+.filtre-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Table */
+.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.dash-table thead th {
+    background: var(--base);
+    color: var(--bordure2);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--bordure);
+    white-space: nowrap;
+}
+
+.dash-table tbody tr {
+    border-bottom: 1px solid var(--carte);
+    transition: background 0.12s;
+}
+.dash-table tbody tr:last-child { border-bottom: none; }
+.dash-table tbody tr:hover { background: #f4f8f8; }
+
+.dash-table td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    color: var(--texte);
+}
+
+/* Badges statut */
+.status-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    white-space: nowrap;
+}
+.status-badge.waiting    { background: #fef3d0; color: #c47f00; }
+.status-badge.confirmed  { background: #d4f0f0; color: var(--primary); }
+.status-badge.cancelled  { background: #fde8e8; color: #c0392b; }
+.status-badge.absent     { background: #ede8e7; color: var(--marron); }
+
+/* Boutons action */
+.btn-action {
+    border: none;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.15s, transform 0.1s;
+}
+.btn-action:hover  { opacity: 0.85; transform: translateY(-1px); }
+.btn-action:active { transform: translateY(0); }
+.btn-modifier { background: #fef3d0; color: #c47f00; }
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--bordure2);
+}
+.empty-state i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.75rem;
+    opacity: 0.5;
+}
+.empty-state p {
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* Alertes */
+.alert-sante {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.alert-sante.success {
+    background: #d4f0f0;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+.alert-sante.error {
+    background: #fde8e8;
+    color: #c0392b;
+    border: 1px solid #c0392b;
+}
+
+/* Modal statut */
+#modalStatut .modal-header {
+    background: var(--base);
+    border-bottom: 1px solid var(--bordure);
+    padding: 0.9rem 1.2rem;
+}
+#modalStatut .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--texte);
+}
+#modalStatut .form-select {
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--base);
+    color: var(--texte);
+    font-family: 'DM Sans', sans-serif;
+}
+#modalStatut .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(42,146,147,0.12);
+}
+#modalStatut .modal-footer {
+    border-top: 1px solid var(--bordure);
+}
+
+/* ── btn-primary-sante ── */
+.btn-primary-sante {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: opacity 0.2s;
+}
+.btn-primary-sante:hover { opacity: 0.85; }
